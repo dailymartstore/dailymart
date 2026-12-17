@@ -42,7 +42,7 @@
     <h2>قائمة أسعار ديلي مارت</h2>
     <div class="contact-bar">
         <a href="tel:+963982011160" class="contact-btn btn-phone">📞 اتصل بنا: 0982011160</a>
-       <a href="https://whatsapp.com" target="_blank" class="contact-btn btn-whatsapp">💬 واتساب</a>
+       <a href="whatsapp://send?phone=963982011160" class="contact-btn btn-whatsapp">💬 واتساب</a>
     </div>
     <div class="search-box">
         <input type="text" id="searchInput" onkeyup="filterTable()" placeholder="اكتب اسم المنتج للبحث وإضافته للسلة...">
@@ -73,7 +73,7 @@
         <div class="cart-total">المجموع الكلي: <span id="cartTotalModal">0</span></div>
         <input type="text" id="custName" class="customer-info" placeholder="الاسم الكريم (اختياري)">
         <input type="text" id="custAddress" class="customer-info" placeholder="العنوان أو رقم الهاتف للتوصيل (اختياري)">
-        <button class="send-wa-btn" onclick="sendWhatsAppOrder()">📲 إرسال الطلب عبر واتساب</button>
+        <a id="waOrderLink" href="#" class="send-wa-btn" style="display:block; text-align:center; text-decoration:none; box-sizing:border-box;">📲 إرسال الطلب عبر واتساب</a>
         <button class="clear-btn" onclick="clearCart()">🗑️ إفراغ السلة</button>
     </div>
 </div>
@@ -5703,23 +5703,63 @@ D- 22 ماغ زجاج مدعبل كبير	155.00
         document.getElementById('cartTotalModal').innerText = formatNumber(total);
     }
 
+   function updateCartUI() {
+        const items = Object.values(cart);
+        const bar = document.getElementById('cartBar');
+        if (!items.length) { bar.style.display = 'none'; return; }
+        let qty = 0, total = 0;
+        items.forEach(i => { qty += i.qty; total += i.priceNum * i.qty; });
+        document.getElementById('cartCount').innerText = qty;
+        document.getElementById('cartTotalBar').innerText = formatNumber(total);
+        bar.style.display = 'flex';
+        prepareWhatsAppLink();
+    }
+
+    function openCart() { 
+        renderCartModal(); 
+        prepareWhatsAppLink();
+        document.getElementById('cartModal').style.display = 'block'; 
+    }
+    
+    function closeCart() { document.getElementById('cartModal').style.display = 'none'; }
+
+    function renderCartModal() {
+        const items = Object.values(cart);
+        if (!items.length) return closeCart();
+        let html = '', total = 0;
+        items.forEach(i => {
+            const sub = i.priceNum * i.qty; total += sub;
+            html += '<div class="cart-item"><div style="flex:1;"><b>' + i.name + '</b><div style="font-size:13px; color:#27ae60;">' + i.priceStr + ' × ' + i.qty + ' = ' + formatNumber(sub) + '</div></div><div class="qty-control"><button class="qty-btn" onclick="updateQty(' + i.id + ', 1)">+</button><b>' + i.qty + '</b><button class="qty-btn" onclick="updateQty(' + i.id + ', -1)">-</button></div></div>';
+        });
+        document.getElementById('cartItemsList').innerHTML = html;
+        document.getElementById('cartTotalModal').innerText = formatNumber(total);
+    }
+
     function clearCart() { cart = {}; updateCartUI(); renderTable(currentDisplayed); closeCart(); }
 
-    function sendWhatsAppOrder() {
+    function prepareWhatsAppLink() {
         const items = Object.values(cart);
-        if (!items.length) return;
-        let msg = `*طلب جديد من متجر ديلي مارت* 🛒\n------------------------\n`, total = 0;
+        const waBtn = document.getElementById('waOrderLink');
+        if (!items.length || !waBtn) return;
+
+        let msg = '*طلب جديد من متجر ديلي مارت* 🛒\n------------------------\n';
+        let total = 0;
         items.forEach((i, idx) => {
             const sub = i.priceNum * i.qty; total += sub;
-            msg += `${idx + 1}. *${i.name}*\n   الكمية: ${i.qty} × ${i.priceStr} = *${formatNumber(sub)}*\n`;
+            msg += (idx + 1) + '. *' + i.name + '*\n   الكمية: ' + i.qty + ' × ' + i.priceStr + ' = *' + formatNumber(sub) + '*\n';
         });
-        msg += `------------------------\n*المجموع الكلي: ${formatNumber(total)}*\n`;
-        const name = document.getElementById('custName').value.trim();
-        const addr = document.getElementById('custAddress').value.trim();
-        if (name) msg += `\n👤 *الاسم:* ${name}`;
-        if (addr) msg += `\n📍 *العنوان/الهاتف:* ${addr}`;
-        window.open('https://whatsapp.com' + encodeURIComponent(msg), '_blank');
+        msg += '------------------------\n*المجموع الكلي: ' + formatNumber(total) + '*\n';
+        
+        const nameInput = document.getElementById('custName');
+        const addrInput = document.getElementById('custAddress');
+        if (nameInput && nameInput.value.trim()) msg += '\n👤 *الاسم:* ' + nameInput.value.trim();
+        if (addrInput && addrInput.value.trim()) msg += '\n📍 *العنوان/الهاتف:* ' + addrInput.value.trim();
+
+        waBtn.href = 'whatsapp://send?phone=963982011160&text=' + encodeURIComponent(msg);
     }
+
+    document.getElementById('custName').addEventListener('input', prepareWhatsAppLink);
+    document.getElementById('custAddress').addEventListener('input', prepareWhatsAppLink);
 
     initPrices();
 </script>
