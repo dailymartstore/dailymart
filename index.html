@@ -8,13 +8,18 @@
         body { font-family: Tahoma, Arial, sans-serif; background-color: #f4f6f9; margin: 0; padding: 15px 15px 90px 15px; color: #333; }
         .container { max-width: 650px; margin: auto; background: #fff; padding: 20px; border-radius: 12px; box-shadow: 0 2px 12px rgba(0,0,0,0.08); }
         h2 { text-align: center; color: #2c3e50; margin-top: 0; margin-bottom: 10px; }
-        .contact-bar { display: flex; justify-content: center; gap: 10px; margin-bottom: 15px; flex-wrap: wrap; }
+        .promo-banner { background: #fff3cd; color: #856404; border: 1px solid #ffeeba; padding: 10px; border-radius: 8px; text-align: center; font-size: 14px; font-weight: bold; margin-bottom: 12px; }
+        .contact-bar { display: flex; justify-content: center; gap: 10px; margin-bottom: 12px; flex-wrap: wrap; }
         .contact-btn { text-decoration: none; padding: 8px 16px; border-radius: 20px; font-size: 14px; font-weight: bold; color: #fff; display: inline-flex; align-items: center; gap: 6px; }
         .btn-phone { background-color: #2c3e50; }
         .btn-whatsapp { background-color: #25D366; }
-        .search-box { position: sticky; top: 0; background: #fff; padding: 10px 0; z-index: 10; border-bottom: 1px solid #f0f0f0; }
-        input[type="text"] { width: 100%; padding: 14px; border: 2px solid #3498db; border-radius: 8px; box-sizing: border-box; font-size: 16px; outline: none; }
-        .count { font-size: 13px; color: #7f8c8d; margin-top: 6px; text-align: left; }
+        .search-box { position: sticky; top: 0; background: #fff; padding: 10px 0 5px 0; z-index: 10; border-bottom: 1px solid #f0f0f0; }
+        input[type="text"] { width: 100%; padding: 13px; border: 2px solid #3498db; border-radius: 8px; box-sizing: border-box; font-size: 16px; outline: none; }
+        .categories { display: flex; gap: 8px; overflow-x: auto; padding: 10px 0 5px 0; scrollbar-width: none; }
+        .categories::-webkit-scrollbar { display: none; }
+        .cat-btn { background: #f1f3f5; color: #2c3e50; border: 1px solid #dee2e6; padding: 7px 13px; border-radius: 20px; font-size: 13px; font-weight: bold; cursor: pointer; white-space: nowrap; transition: 0.2s; }
+        .cat-btn.active { background: #2c3e50; color: #fff; border-color: #2c3e50; }
+        .count { font-size: 12px; color: #7f8c8d; margin-top: 4px; text-align: left; }
         table { width: 100%; border-collapse: collapse; margin-top: 5px; }
         th, td { padding: 12px 8px; text-align: right; border-bottom: 1px solid #eee; font-size: 14px; }
         th { background-color: #2c3e50; color: white; }
@@ -33,19 +38,31 @@
         .cart-item { display: flex; justify-content: space-between; align-items: center; padding: 10px 0; border-bottom: 1px solid #eee; gap: 10px; }
         .cart-total { font-size: 18px; font-weight: bold; color: #2c3e50; text-align: left; margin: 15px 0; padding-top: 10px; border-top: 2px solid #eee; }
         .customer-info { width: 100%; padding: 10px; margin-bottom: 10px; border: 1px solid #ccc; border-radius: 6px; box-sizing: border-box; font-size: 14px; }
-        .send-wa-btn { width: 100%; background: #25D366; color: white; border: none; padding: 14px; border-radius: 8px; font-size: 16px; font-weight: bold; cursor: pointer; margin-top: 5px; }
+        .send-wa-btn { display: block; text-align: center; text-decoration: none; box-sizing: border-box; width: 100%; background: #25D366; color: white; padding: 14px; border-radius: 8px; font-size: 16px; font-weight: bold; margin-top: 5px; }
         .clear-btn { width: 100%; background: #e74c3c; color: white; border: none; padding: 10px; border-radius: 8px; font-size: 14px; cursor: pointer; margin-top: 8px; }
     </style>
 </head>
 <body>
 <div class="container">
     <h2>قائمة أسعار ديلي مارت</h2>
+    <div class="promo-banner">🔥 أهلاً بكم في ديلي مارت — اطلب عبر السلة وسيصلك طلبك لباب المنزل!</div>
     <div class="contact-bar">
         <a href="tel:+963982011160" class="contact-btn btn-phone">📞 اتصل بنا: 0982011160</a>
-       <a href="whatsapp://send?phone=963982011160" class="contact-btn btn-whatsapp">💬 واتساب</a>
+        <a href="whatsapp://send?phone=963982011160" class="contact-btn btn-whatsapp">💬 واتساب</a>
     </div>
     <div class="search-box">
         <input type="text" id="searchInput" onkeyup="filterTable()" placeholder="اكتب اسم المنتج للبحث وإضافته للسلة...">
+        <div class="categories" id="categoryButtons">
+            <button class="cat-btn active" onclick="selectCategory('all', this)">الكل</button>
+            <button class="cat-btn" onclick="selectCategory('offers', this)">🔥 عروض</button>
+            <button class="cat-btn" onclick="selectCategory('dairy', this)">🧀 أجبان وألبان</button>
+            <button class="cat-btn" onclick="selectCategory('food', this)">🥫 غذائيات ومونة</button>
+            <button class="cat-btn" onclick="selectCategory('sweets', this)">🍫 حلويات وبسكويت</button>
+            <button class="cat-btn" onclick="selectCategory('drinks', this)">🥤 مشروبات وبن</button>
+            <button class="cat-btn" onclick="selectCategory('cleaning', this)">🧼 منظفات وعناية</button>
+            <button class="cat-btn" onclick="selectCategory('home', this)">🏠 منزلية وأدوات</button>
+            <button class="cat-btn" onclick="selectCategory('toys', this)">🧸 ألعاب وقرطاسية</button>
+        </div>
         <div id="countInfo" class="count"></div>
     </div>
     <table id="priceTable">
@@ -73,12 +90,11 @@
         <div class="cart-total">المجموع الكلي: <span id="cartTotalModal">0</span></div>
         <input type="text" id="custName" class="customer-info" placeholder="الاسم الكريم (اختياري)">
         <input type="text" id="custAddress" class="customer-info" placeholder="العنوان أو رقم الهاتف للتوصيل (اختياري)">
-        <a id="waOrderLink" href="#" class="send-wa-btn" style="display:block; text-align:center; text-decoration:none; box-sizing:border-box;">📲 إرسال الطلب عبر واتساب</a>
+        <a id="waOrderLink" href="#" class="send-wa-btn">📲 إرسال الطلب عبر واتساب</a>
         <button class="clear-btn" onclick="clearCart()">🗑️ إفراغ السلة</button>
     </div>
 </div>
 <script id="raw-data" type="text/plain">
-
 اسم المادة	السعر
  فانيليا 125 غ علبة / الريم /	134.30
  كلور 900 مل / الوزير /	92.27
@@ -255,7 +271,6 @@ D- 22 ماغ زجاج مدعبل كبير	155.00
 بالون سميك *10 كرت	75.00
 بالون عيد ميلاد احرف	145.00
 بالون قلب *14	175.00
-بامية اكسترا 400 غ / بسمة /	425.02
 بان كيك 37 غ بستاشيو / نيو بارك /	65.00
 بان كيك 37 غ شوكولا / نيو بارك /	65.00
 بان كيك 37 غ فريز / نيو بارك /	65.00
@@ -602,7 +617,6 @@ D- 22 ماغ زجاج مدعبل كبير	155.00
 بطارية وسط *2 / سوني /	25.00
 بطاطا 450 غ اصابع / ايفوريا /	237.00
 بطاطا 450 غ بروستد/ ايفوريا /	237.00
-بطاطا اصابع 2.5 كغ / امبايرغيت /	862.68
 بطاطا مشوية 75 / تورنادو /	130.00
 بطاطا مفرزة 2.5 كغ / فود باسكت /	890.00
 بطاطا مفرزة 900 غ / ايفوريا /	413.96
@@ -815,7 +829,6 @@ D- 22 ماغ زجاج مدعبل كبير	155.00
 بيل لد علبة اورنج	115.00
 بيل متعدد شحن مع وصلة	365.38
 بينسة 8 انش كرت / شينغ بين /	175.00
-تاب رسم تاتش 10 انش + قلم / ال سي دي /	190.00
 تاب رسم تاتش 12 انش + قلم / ال سي دي /	295.00
 تاب رسم تاتش 8.5 انش + قلم / ال سي دي /	249.00
 تاتش معقم 250مل / جت /	167.48
@@ -1297,7 +1310,6 @@ D- 22 ماغ زجاج مدعبل كبير	155.00
 حليب مكثف 380 غ /ليو /	173.00
 حليب مكثف 80 غ / نيو بارك /	109.00
 حليب مكثف 90 غ بسكوت/ دانت /	74.00
-حليب مكثف 90 غ شوكولا / دانت /	74.00
 حليب مكثف 90 غ فانيلا / دانت /	74.00
 حليب مكثف 90 غ فريز / دانت /	93.00
 حليب مكثف 90 غ كراميل / دانت /	74.00
@@ -1327,7 +1339,6 @@ D- 22 ماغ زجاج مدعبل كبير	155.00
 حليب منكه 850 غ شوكولا / نيو بارك /	167.50
 حليب منكه 850 غ موز / نيو بارك /	167.50
 حليب منكه 850 مل شوكولا / هوى الشام /	164.00
-حليب منكه 850 مل فريز / هوى الشام /	164.00
 حليب منكه 850 مل موز / هوى الشام /	164.00
 حليب منكه 850غ فريز / نيو بارك /	167.50
 حليب منكه كرتون 115 مل شوكولا / ندى /	28.44
@@ -1373,20 +1384,16 @@ D- 22 ماغ زجاج مدعبل كبير	155.00
 خاتم تسبيح ستراس	100.00
 خاتم مدهب ناعم	150.00
 خاتم مدهب وسط	190.00
-خبز اسمر نخالة / شمسين/	70.00
 خبز اعشاب 12 رغيف / تنور العصر /	145.00
 خبز بذور الشيا 12 رغيف / تنور العصر /	145.00
 خبز بذور كتان 12 رغيف / تنور العصر /	145.00
 خبز تورتيلا 650 غ دورم / مرسين /	297.04
 خبز سبع حبوب 12 رغيف / تنور العصر /	145.00
 خبز سياحي صغير / شمسين /	70.00
-خبز سياحي كبير/ شمسين /	125.00
 خبز شعير 12 رغيف / تنور العصر /	145.00
-خبز شعير كبير 6 رغيف / تنور العصر /	100.00
 خبز شوفان 12 رغيف / تنور العصر /	145.00
 خبز شوفان كبير 6 رغيف / تنور العصر /	100.00
 خبز صاج 5 ارغفة نخالة / 2050 /	70.00
-خبز قمحة كاملة 6 رغيف / تنور العصر /	100.00
 خبز نخالة 12 ىرغيف / تنور العصر /	145.00
 خبز نخالة كبير 6 رغيف / تنور العصر /	100.00
 ختمية فرط	1.55
@@ -1605,7 +1612,6 @@ D- 22 ماغ زجاج مدعبل كبير	155.00
 رز بسمتي كريمي 1 كغ / شعلان /	341.28
 رز بسمتي كريمي 1 كغ / ليو /	289.14
 رز بسمتي كريمي 1 كغ / معدنلي /	278.08
-رز بسمتي كريمي 1 كغ خيش / ابو كاس /	295.46
 رز بسمتي كريمي 1 كغ خيش / امبريلا /	260.70
 رز بسمتي كريمي 1 كغ خيش / لاكتيما /	267.02
 رز بسمتي كريمي 1 كغ/ الاجداد /	292.30
@@ -1640,7 +1646,6 @@ D- 22 ماغ زجاج مدعبل كبير	155.00
 رزمصري 1 كغ / معدنلي /	167.48
 رف خضار رباعي مزخرف/ نانا /	1,078.76
 رف خضار رباعي مستطيل سلات/ نانا /	550.00
-رقائق اوزي 12 قطعة / الوجاهة /	120.00
 رقائق بطاطا 100 غ / بولات /	90.00
 رقائق بطاطا 160 غ / تاكسوس /	213.30
 رقائق بطاطا 45 غ / تاكسوس /	94.80
@@ -1673,7 +1678,6 @@ D- 22 ماغ زجاج مدعبل كبير	155.00
 روح الخل 50 مل / الجواهر /	50.00
 روستو 150 غ بقري/ فيتا دورو /	299.00
 روستو بقري 150 غ / بافاريا /	299.00
-روستو حبش 150 غ / بافاريا /	275.00
 رول تغليف 30 سم * 150 م / اورينكس /	643.06
 رول تغليف 45 سم * 150 م / اورينكس /	861.10
 رول تواليت *10 مطبوع / اطلس /	594.08
@@ -1707,7 +1711,6 @@ D- 22 ماغ زجاج مدعبل كبير	155.00
 رول قمامة لارج 60 ل / سوليه /	352.34
 رول قمامة وسط / الفقير /	292.30
 رول قمامة وسط 30 ل *2 + مفرش سفرة / سوليه /	371.30
-رول قمامة وسط 30 ل / سوليه /	447.14
 رول قمامة وسط 50 كيس / سوليه /	298.62
 رول كلينك 20 م * 45 سم / جنرال /	165.00
 رول كلينك 30 سم *30 متر / بلاستك وارب /	130.76
@@ -2162,7 +2165,6 @@ D- 22 ماغ زجاج مدعبل كبير	155.00
 سمنة بقر 500 غ / غودي /	673.00
 سمنة بقر 500 غ / قيطاز /	944.84
 سمنة بقري 1 كغ / ابن الشام /	1,240.00
-سمنة بقري 1 كغ / سيدي هشام /	1,659.00
 سمنة بقري 1 كغ / نيو بارك /	1,595.00
 سمنة بقري 1 كغ/ الشيف نديم /	1,678.07
 سمنة بقري 200غ / نيو بارك /	369.00
@@ -2457,6 +2459,7 @@ D- 22 ماغ زجاج مدعبل كبير	155.00
 شراب عصير كرتون 1 ل برتقال وجزر /فروتي /	137.00
 شراب عصير كرتون 1 ل كوكتيل /فروتي /	137.00
 شراب عصير كرتون 1 ل منغا /فروتي /	137.00
+شراب قطع 320 مل / موغو موغو /	121.66
 شراب كركم المركز بالعسل والليمون 30 غ / شوت /	271.76
 شراب مركز 840 مل اناناس / سن كويك /	654.12
 شراب مركز 840 مل برتقال / سن كويك /	654.12
@@ -2637,7 +2640,6 @@ D- 22 ماغ زجاج مدعبل كبير	155.00
 شيبس بطاطا 40 غ اورجنال / برينجلز /	129.56
 شيبس بطاطا 40 غ بابريكا / برينجلز /	129.56
 شيبس بطاطا 40 غ باربكيو / برينجلز /	129.56
-شيبس بطاطا 40 غ جبنة / برينجلز /	129.56
 شيبس بطاطا 40 غ حار / برينجلز /	129.56
 شيبس بطاطا 40 غ كتشب / برينجلز /	129.56
 شيبس بطاطا 40 غ ملح وخل / برينجلز /	129.56
@@ -2661,7 +2663,6 @@ D- 22 ماغ زجاج مدعبل كبير	155.00
 شيبس طبيعي 145غ / ماستر /	189.00
 شيبس طبيعي 60 غ / لكزز /	50.00
 شيبس طبيعي 65 غ باربيكو / ارابيكا /	49.00
-شيبس طبيعي 65 غ جبنة فرنسية / ارابيكا /	49.00
 شيبس طبيعي 65 غ حار / ارابيكا /	49.00
 شيبس طبيعي 65 غ كتشب / ارابيكا /	49.00
 شيبس طبيعي 65 غ مكسيكي / ارابيكا /	49.00
@@ -3223,7 +3224,6 @@ D- 22 ماغ زجاج مدعبل كبير	155.00
 عصير طبيعي 1.4 ل جوافة / راني /	271.76
 عصير طبيعي 1.4 ل رمان / راني /	271.76
 عصير طبيعي 1.4 ل منغا/ راني /	271.76
-عصير طبيعي 1.5 اناناس /فروتي /	185.00
 عصير طبيعي 1.5 برتقال /فروتي /	185.00
 عصير طبيعي 1.5 برتقال وجزر /فروتي /	185.00
 عصير طبيعي 1.5 منغا /فروتي /	185.00
@@ -3525,7 +3525,6 @@ D- 22 ماغ زجاج مدعبل كبير	155.00
 فواحة عدان 110 مل بلاك كريستال / فيلارا /	361.82
 فواحة عدان 110 مل بلو بيري / فيلارا /	361.82
 فواحة عدان 110 مل دراق / جاسمن /	361.82
-فواحة عدان 110 مل دراق / فيلارا /	361.82
 فواحة عدان 110 مل سلطانة / فيلارا /	361.82
 فواحة عدان 110 مل علكة / فيلارا /	361.82
 فواحة عدان 110 مل عود ملكي / فيلارا /	361.82
@@ -4237,7 +4236,6 @@ D- 22 ماغ زجاج مدعبل كبير	155.00
 لب المانغو 1 كغ / السنبلة /	662.02
 لب بزر قرع	1.10
 لبن 1كغ	110.00
-لبن 2كغ	210.00
 لبن عيران 220 مل / ابن الشام /	29.00
 لبن عيران 220 مل / المراعي الدمشقية /	29.00
 لبن عيران 250 مل / هوى الشام /	44.00
@@ -4346,7 +4344,6 @@ D- 22 ماغ زجاج مدعبل كبير	155.00
 لوبية 1 كغ / معدنلي /	450.30
 لوح رسم سحري +قلم / CB /	85.00
 لوح رمي اسهم 10 انش	200.00
-لوح شوكولا 100 غ دارك لوز و برتقال / ريترسبورت /	376.04
 لوح شوكولا 23.5 غ فارم / اوزمو /	55.30
 لوح شوكولا 90غ اوريو/ ميلكا /	202.24
 لوح شوكولا 90غ فريز / ميلكا /	202.24
@@ -4951,7 +4948,6 @@ D- 22 ماغ زجاج مدعبل كبير	155.00
 مضيفة بلاستيك مذهبة كنار مثقب	75.00
 مطاط شعر لعبة قلعة	100.00
 مطب جلي بونتو / العائلة /	299.00
-مطربان اسود غطا خشب ضغط	345.00
 مطربان بلاستيك 15 كغ	180.00
 مطربان بلاستيك 2 كغ	85.00
 مطربان بلاستيك 4 كغ	100.00
@@ -5302,7 +5298,6 @@ D- 22 ماغ زجاج مدعبل كبير	155.00
 مناديل تنظيف الاسطح *10 / رينزو /	107.44
 مناديل تنظيف الاسطح *100 / رينزو /	456.62
 مناديل تنظيف الاسطح *30 / برافو /	440.82
-مناديل مبللة 72 قطعة للاطفال / جونسون /	346.02
 مناديل مبللة مطبخ 60 قطع / كومفورت /	188.02
 مناديل معطرة للاطفال 56 منديل/ كان بيبي /	189.60
 منبه اطفال جرس علبة	640.00
@@ -5401,7 +5396,6 @@ D- 22 ماغ زجاج مدعبل كبير	155.00
 مياه غازية 350 مل سادة/ ماستر /	33.00
 مياه غازية 350 مل فينتو / ماستر /	33.00
 مياه غازية 350 مل كولا / فروتي /	28.00
-مياه غازية 350 مل كولا / ماستر /	33.00
 مياه غازية 400 مل برتقال / ام سي/	28.00
 مياه غازية 400 مل سادة / ام سي/	28.00
 مياه غازية 400 مل فينتو / ام سي/	28.00
@@ -5620,8 +5614,19 @@ D- 22 ماغ زجاج مدعبل كبير	155.00
 
 </script>
 <script>
-    const whatsappNumber = '963982011160';
-    let allProducts = [], currentDisplayed = [], cart = {};
+    const waPhone = '963982011160';
+    let allProducts = [], currentDisplayed = [], cart = {}, activeCat = 'all';
+
+    const catKeywords = {
+        offers: ['عرض'],
+        dairy: ['جبنة', 'لبنة', 'حليب', 'قشطة', 'زبادي', 'لبن', 'زبدة', 'قشقوان', 'موزريلا', 'شنكليش', 'مدعبلة', 'بيض'],
+        food: ['رز', 'برغل', 'زيت', 'سمنة', 'عدس', 'فول', 'حمص', 'تونا', 'سردين', 'مربى', 'طحينة', 'دبس', 'زعتر', 'معكرونة', 'سباكيتي', 'شعيرية', 'فطر', 'ذرة', 'درة', 'بزاليا', 'مرتديلا', 'برغر', 'مخلل', 'زيتون', 'سكر', 'طحين', 'ملح', 'بهار', 'فلفل', 'كمون', 'معجون طماطم', 'مايونيز', 'كتشب', 'صوص', 'عسل'],
+        sweets: ['بسكوت', 'بسكويت', 'شوكولا', 'ويفر', 'كيك', 'حلاوة', 'بوظة', 'علكة', 'جيلي', 'جيليه', 'شيبس', 'بوشار', 'كوكيز', 'مارشميلو', 'نوغا', 'سكاكر', 'مصاص', 'معمول', 'راحة', 'كنافة', 'كرات'],
+        drinks: ['عصير', 'مشروب', 'شاي', 'بن', 'قهوة', 'نسكافيه', 'كابتشينو', 'مياه', 'ايس تي', 'ايس كوفي', 'شراب', 'متة', 'زهورات', 'بابونج', 'مليسة', 'كاكاو', 'سحلب', 'هوت شوكليت', 'ميلو'],
+        cleaning: ['شامبو', 'صابون', 'سائل جلي', 'كلور', 'فلاش', 'مسحوق', 'معطر', 'مزيل', 'معجون اسنان', 'فرشاة', 'محارم', 'مناديل', 'فوط', 'حفاض', 'ليفة', 'سيفة', 'ملمع', 'منظف', 'مبيد', 'جل غسيل', 'سوبر جل', 'معقم', 'كريم', 'ديدوران', 'حلاقة', 'مكياج'],
+        home: ['طقم', 'صحن', 'كاسة', 'مطربان', 'مطرة', 'سلة', 'ممسحة', 'مكنسة', 'بطاريات', 'لمبة', 'ابريق', 'طنجرة', 'قلاية', 'صينية', 'زبدية', 'جاط', 'فنجان', 'ماغ', 'مبشرة', 'سكين', 'معالق', 'شوك', 'مصفاية', 'حافظة', 'رول', 'كياس', 'قداحة', 'مبخرة', 'ساعة', 'وصلة'],
+        toys: ['لعبة', 'قلم', 'دفتر', 'حقيبة', 'بالون', 'بوالين', 'الوان', 'براية', 'محاية', 'مسطرة', 'مقلمة', 'سيارة', 'دبدوب', 'طابة', 'كرة']
+    };
 
     function initPrices() {
         const rows = document.getElementById('raw-data').textContent.split(/\r?\n/);
@@ -5631,12 +5636,35 @@ D- 22 ماغ زجاج مدعبل كبير	155.00
                 const name = cols[0].trim(), priceStr = cols[1].trim();
                 const priceNum = parseFloat(priceStr.replace(/,/g, ''));
                 if (name !== '' && name !== 'اسم المادة' && !isNaN(priceNum) && priceNum > 0) {
-                    return { id: idx, name, priceStr, priceNum };
+                    return { id: idx, name: name, priceStr: priceStr, priceNum: priceNum };
                 }
             }
             return null;
         }).filter(Boolean);
-        renderTable(allProducts);
+        filterTable();
+    }
+
+    function selectCategory(cat, btnEl) {
+        activeCat = cat;
+        document.querySelectorAll('.cat-btn').forEach(b => b.classList.remove('active'));
+        btnEl.classList.add('active');
+        filterTable();
+    }
+
+    function filterTable() {
+        const input = document.getElementById('searchInput').value.toLowerCase().trim();
+        let filtered = allProducts;
+
+        if (activeCat !== 'all' && catKeywords[activeCat]) {
+            const kws = catKeywords[activeCat];
+            filtered = filtered.filter(item => kws.some(k => item.name.toLowerCase().includes(k)));
+        }
+
+        if (input) {
+            const searchWords = input.split(/\s+/);
+            filtered = filtered.filter(item => searchWords.every(w => item.name.toLowerCase().includes(w)));
+        }
+        renderTable(filtered);
     }
 
     function renderTable(items) {
@@ -5646,24 +5674,17 @@ D- 22 ماغ زجاج مدعبل كبير	155.00
         for (let i = 0; i < limited.length; i++) {
             const item = limited[i], inCart = cart[item.id];
             const btn = inCart 
-                ? `<div class="qty-control"><button class="qty-btn" onclick="updateQty(${item.id}, 1)">+</button><b>${inCart.qty}</b><button class="qty-btn" onclick="updateQty(${item.id}, -1)">-</button></div>`
-                : `<button class="add-btn" onclick="addToCart(${item.id})">+ إضافة</button>`;
-            html += `<tr><td>${item.name}</td><td class="price">${item.priceStr}</td><td class="action-col">${btn}</td></tr>`;
+                ? '<div class="qty-control"><button class="qty-btn" onclick="updateQty(' + item.id + ', 1)">+</button><b>' + inCart.qty + '</b><button class="qty-btn" onclick="updateQty(' + item.id + ', -1)">-</button></div>'
+                : '<button class="add-btn" onclick="addToCart(' + item.id + ')">+ إضافة</button>';
+            html += '<tr><td>' + item.name + '</td><td class="price">' + item.priceStr + '</td><td class="action-col">' + btn + '</td></tr>';
         }
         document.getElementById('tableBody').innerHTML = html;
-        document.getElementById('countInfo').innerText = items.length > 150 ? `يتم عرض 150 من أصل ${items.length} منتج` : `عدد النتائج: ${items.length}`;
-    }
-
-    function filterTable() {
-        const input = document.getElementById('searchInput').value.toLowerCase().trim();
-        if (!input) return renderTable(allProducts);
-        const keywords = input.split(/\s+/);
-        renderTable(allProducts.filter(item => keywords.every(kw => item.name.toLowerCase().includes(kw))));
+        document.getElementById('countInfo').innerText = items.length > 150 ? 'يتم عرض 150 من أصل ' + items.length + ' منتج' : 'عدد النتائج: ' + items.length;
     }
 
     function addToCart(id) {
         const p = allProducts.find(x => x.id === id);
-        if (p) { cart[id] = { ...p, qty: 1 }; updateCartUI(); renderTable(currentDisplayed); }
+        if (p) { cart[id] = { id: p.id, name: p.name, priceStr: p.priceStr, priceNum: p.priceNum, qty: 1 }; updateCartUI(); renderTable(currentDisplayed); }
     }
 
     function updateQty(id, change) {
@@ -5685,41 +5706,10 @@ D- 22 ماغ زجاج مدعبل كبير	155.00
         document.getElementById('cartCount').innerText = qty;
         document.getElementById('cartTotalBar').innerText = formatNumber(total);
         bar.style.display = 'flex';
-    }
-
-    function openCart() { renderCartModal(); document.getElementById('cartModal').style.display = 'block'; }
-    function closeCart() { document.getElementById('cartModal').style.display = 'none'; }
-
-    function renderCartModal() {
-        const items = Object.values(cart);
-        if (!items.length) return closeCart();
-        let html = '', total = 0;
-        items.forEach(i => {
-            const sub = i.priceNum * i.qty; total += sub;
-            html += `<div class="cart-item"><div style="flex:1;"><b>${i.name}</b><div style="font-size:13px; color:#27ae60;">${i.priceStr} × ${i.qty} = ${formatNumber(sub)}</div></div><div class="qty-control"><button class="qty-btn" onclick="updateQty(${i.id}, 1)">+</button><b>${i.qty}</b><button class="qty-btn" onclick="updateQty(${i.id}, -1)">-</button></div></div>`;
-        });
-        document.getElementById('cartItemsList').innerHTML = html;
-        document.getElementById('cartTotalModal').innerText = formatNumber(total);
-    }
-
-   function updateCartUI() {
-        const items = Object.values(cart);
-        const bar = document.getElementById('cartBar');
-        if (!items.length) { bar.style.display = 'none'; return; }
-        let qty = 0, total = 0;
-        items.forEach(i => { qty += i.qty; total += i.priceNum * i.qty; });
-        document.getElementById('cartCount').innerText = qty;
-        document.getElementById('cartTotalBar').innerText = formatNumber(total);
-        bar.style.display = 'flex';
         prepareWhatsAppLink();
     }
 
-    function openCart() { 
-        renderCartModal(); 
-        prepareWhatsAppLink();
-        document.getElementById('cartModal').style.display = 'block'; 
-    }
-    
+    function openCart() { renderCartModal(); prepareWhatsAppLink(); document.getElementById('cartModal').style.display = 'block'; }
     function closeCart() { document.getElementById('cartModal').style.display = 'none'; }
 
     function renderCartModal() {
@@ -5737,24 +5727,18 @@ D- 22 ماغ زجاج مدعبل كبير	155.00
     function clearCart() { cart = {}; updateCartUI(); renderTable(currentDisplayed); closeCart(); }
 
     function prepareWhatsAppLink() {
-        const items = Object.values(cart);
-        const waBtn = document.getElementById('waOrderLink');
+        const items = Object.values(cart), waBtn = document.getElementById('waOrderLink');
         if (!items.length || !waBtn) return;
-
-        let msg = '*طلب جديد من متجر ديلي مارت* 🛒\n------------------------\n';
-        let total = 0;
+        let msg = '*طلب جديد من متجر ديلي مارت* 🛒\n------------------------\n', total = 0;
         items.forEach((i, idx) => {
             const sub = i.priceNum * i.qty; total += sub;
             msg += (idx + 1) + '. *' + i.name + '*\n   الكمية: ' + i.qty + ' × ' + i.priceStr + ' = *' + formatNumber(sub) + '*\n';
         });
         msg += '------------------------\n*المجموع الكلي: ' + formatNumber(total) + '*\n';
-        
-        const nameInput = document.getElementById('custName');
-        const addrInput = document.getElementById('custAddress');
+        const nameInput = document.getElementById('custName'), addrInput = document.getElementById('custAddress');
         if (nameInput && nameInput.value.trim()) msg += '\n👤 *الاسم:* ' + nameInput.value.trim();
         if (addrInput && addrInput.value.trim()) msg += '\n📍 *العنوان/الهاتف:* ' + addrInput.value.trim();
-
-        waBtn.href = 'whatsapp://send?phone=963982011160&text=' + encodeURIComponent(msg);
+        waBtn.href = 'whatsapp://send?phone=' + waPhone + '&text=' + encodeURIComponent(msg);
     }
 
     document.getElementById('custName').addEventListener('input', prepareWhatsAppLink);
