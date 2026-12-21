@@ -4,6 +4,8 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>قائمة أسعار ديلي مارت</title>
+    <link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#2c3e50">
     <style>
         body { font-family: Tahoma, Arial, sans-serif; background-color: #f4f6f9; margin: 0; padding: 15px 15px 90px 15px; color: #333; }
         .container { max-width: 650px; margin: auto; background: #fff; padding: 20px; border-radius: 12px; box-shadow: 0 2px 12px rgba(0,0,0,0.08); }
@@ -45,6 +47,7 @@
 <body>
 <div class="container">
     <h2>قائمة أسعار ديلي مارت</h2>
+    <button id="installAppBtn" style="display:none; width:100%; background:#27ae60; color:white; border:none; padding:12px; border-radius:8px; font-size:15px; font-weight:bold; margin-bottom:12px; cursor:pointer;">📲 تثبيت تطبيق ديلي مارت على هاتفك</button>
     <div class="promo-banner">🔥 أهلاً بكم في ديلي مارت — اطلب عبر السلة وسيصلك طلبك لباب المنزل!</div>
     <div class="contact-bar">
         <a href="tel:+963982011160" class="contact-btn btn-phone">📞 اتصل بنا: 0982011160</a>
@@ -5743,7 +5746,26 @@ D- 22 ماغ زجاج مدعبل كبير	155.00
 
     document.getElementById('custName').addEventListener('input', prepareWhatsAppLink);
     document.getElementById('custAddress').addEventListener('input', prepareWhatsAppLink);
+if ('serviceWorker' in navigator) {
+        navigator.serviceWorker.register('sw.js');
+    }
 
+    let deferredPrompt;
+    const installBtn = document.getElementById('installAppBtn');
+    window.addEventListener('beforeinstallprompt', (e) => {
+        e.preventDefault();
+        deferredPrompt = e;
+        installBtn.style.display = 'block';
+    });
+
+    installBtn.addEventListener('click', async () => {
+        if (deferredPrompt) {
+            deferredPrompt.prompt();
+            const { outcome } = await deferredPrompt.userChoice;
+            if (outcome === 'accepted') installBtn.style.display = 'none';
+            deferredPrompt = null;
+        }
+    });
     initPrices();
 </script>
 </body>
